@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Leaflet Simplifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">💊 MediSimplify</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#simplifier">Simplifier</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">YOUR MEDICINE, MADE SIMPLE</span>
+        <h1>Understand Your Medicines <span>Without Confusion.</span></h1>
+        <p>
+            Turn complicated medicine leaflets into simple,
+            easy-to-understand information.
+        </p>
+        <a href="#simplifier" class="main-btn">Simplify Your Leaflet →</a>
+    </div>
+    <div class="hero-icon">💊</div>
+</section>
+
+<section class="features">
+    <h2>What You Can Understand</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <span>📋</span>
+            <h3>Medicine Uses</h3>
+            <p>Understand what your medicine is used for.</p>
+        </div>
+        <div class="feature-card">
+            <span>⚠️</span>
+            <h3>Side Effects</h3>
+            <p>Learn about possible side effects.</p>
+        </div>
+        <div class="feature-card">
+            <span>🛡️</span>
+            <h3>Safety Warnings</h3>
+            <p>Understand important precautions.</p>
+        </div>
+        <div class="feature-card">
+            <span>📖</span>
+            <h3>Simple Language</h3>
+            <p>Understand complicated medical words.</p>
+        </div>
+    </div>
+</section>
+
+<section class="simplifier-section" id="simplifier">
+    <div class="section-heading">
+        <span class="tag">MEDICINE INFORMATION TOOL</span>
+        <h2>Simplify Your Medicine Leaflet</h2>
+        <p>Upload a PDF or paste your medicine leaflet text below.</p>
+    </div>
+
+    <div class="workspace">
+        <div class="upload-box">
+            <div class="upload-icon">📄</div>
+            <h3>Upload Medicine Leaflet</h3>
+            <p>Select your medicine leaflet in PDF format.</p>
+            <input type="file" id="pdfFile" accept=".pdf">
+            <p id="fileName">No file selected</p>
+        </div>
+
+        <div class="text-box">
+            <h3>Or Paste Medicine Information</h3>
+            <textarea id="medicineText"
+                placeholder="Paste your medicine leaflet information here..."></textarea>
+        </div>
+
+        <button id="simplifyBtn" class="main-btn">
+            ✨ Simplify Information
+        </button>
+
+        <p class="status" id="status"></p>
+    </div>
+</section>
+
+<section class="results-section" id="results" hidden>
+    <div class="section-heading">
+        <span class="tag">YOUR SIMPLIFIED INFORMATION</span>
+        <h2>Medicine Information Explained</h2>
+        <p>Review the information extracted from your leaflet.</p>
+    </div>
+
+    <div class="result-grid">
+        <div class="result-card">
+            <h3>💊 Medicine Uses</h3>
+            <p id="usesResult"></p>
+        </div>
+
+        <div class="result-card">
+            <h3>📝 Dosage Instructions</h3>
+            <p id="dosageResult"></p>
+        </div>
+
+        <div class="result-card">
+            <h3>⚠️ Side Effects</h3>
+            <p id="sideEffectsResult"></p>
+        </div>
+
+        <div class="result-card">
+            <h3>🛡️ Warnings & Precautions</h3>
+            <p id="warningsResult"></p>
+        </div>
+
+        <div class="result-card">
+            <h3>📦 Storage Instructions</h3>
+            <p id="storageResult"></p>
+        </div>
+
+        <div class="result-card">
+            <h3>📖 Other Information</h3>
+            <p id="otherResult"></p>
+        </div>
+    </div>
+
+    <div class="result-actions">
+        <button id="speakBtn">🔊 Read Aloud</button>
+        <button id="stopBtn">⏹ Stop Reading</button>
+        <button id="downloadBtn">⬇ Download Results</button>
+        <button id="clearBtn">↻ Start Again</button>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <h2>About MediSimplify</h2>
+    <p>
+        Medicine Leaflet Simplifier is designed to make
+        medicine information easier to understand by presenting
+        important leaflet details in simple language.
+    </p>
+    <p class="disclaimer">
+        This tool provides educational explanations only.
+        Always follow the original medicine leaflet and consult
+        a doctor or pharmacist for medical advice.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 MediSimplify | Medicine Leaflet Simplifier</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
